@@ -1,0 +1,205 @@
+:root {
+  --bg-dark: #090a0d;
+  --panel-bg: rgba(22, 25, 33, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent-red: #dc3545;
+  --accent-gold: #ffc107;
+}
+
+body {
+  background: radial-gradient(circle at 15% 15%, #1d212b 0%, #090a0d 75%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  color: #f8f9fa;
+}
+
+/* Painéis estilo Glassmorphism (Kiosk) */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+}
+
+.status-pill {
+  background: rgba(15, 17, 21, 0.8);
+  border: 1px solid var(--border-subtle);
+}
+
+.extra-small {
+  font-size: 0.78rem;
+}
+
+/* Cards de Instrução de Gestos */
+.gesture-item {
+  background: rgba(12, 14, 18, 0.65);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s ease;
+}
+
+.gesture-item.detectado {
+  background: rgba(220, 53, 69, 0.2);
+  border-color: var(--accent-red);
+  transform: scale(1.02);
+}
+
+.gesture-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  border-radius: 10px;
+}
+
+/* Moldura da Câmera e Canvas */
+.camera-wrapper {
+  position: relative;
+  background: #0d0f12;
+  border: 2px solid rgba(220, 53, 69, 0.45);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#canvas,
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#webcam {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.live-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+}
+
+/* Cards de Produto no Catálogo (para estilizar os itens gerados pelo JS) */
+.produto-card {
+  background: rgba(15, 17, 22, 0.85);
+  border: 2px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.produto-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Classe para destacar o produto focado pelo gesto ✋ */
+.produto-card.ativo {
+  border-color: var(--accent-gold);
+  background: linear-gradient(145deg, rgba(255, 193, 7, 0.14), rgba(15, 17, 22, 0.95));
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.25);
+  transform: scale(1.02);
+}
+
+.produto-card.ativo::after {
+  content: "✌️ Selecionar";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--accent-gold);
+  color: #111;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Itens na Lista de Pedidos */
+.pedido-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  animation: slideIn 0.25s ease-out;
+}
+
+/* Botão Principal */
+.btn-totem {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+  color: #111;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-totem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 193, 7, 0.35) !important;
+  color: #000;
+}
+
+/* Scrollbar discreta para o Kiosk */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animações */
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
