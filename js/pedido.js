@@ -183,21 +183,20 @@
       </div>`
     );
 
-    // 1. Monta o array enxuto com id, nome e qtd
+    // 1. Prepara os dados enxutos com id, nome e qtd
     const resumoCurto = pedido.map((i) => ({
       id: i.id,
       nome: buscar(i.id).nome,
       qtd: i.qtd
     }));
 
-    // 2. encodeURIComponent garante que acentos não quebrem o btoa()
+    // 2. Codifica em Base64 protegendo acentos (ex: "Café", "Pão")
     const dadosCodificados = btoa(encodeURIComponent(JSON.stringify(resumoCurto)));
 
-    // 3. Monta a URL completa usando o endereço atual da página
-    const urlBase = window.location.origin + window.location.pathname;
-    const urlComprovante = `${urlBase}?dados=${dadosCodificados}`;
+    // 3. Monta a URL definitiva do seu Smart Totem
+    const urlComprovante = "https://daniell-augusto.github.io/smart-totem/?dados=" + dadosCodificados;
 
-    // 4. Gera o QR Code
+    // 4. Gera o QR Code (certifique-se de que a div #qrcode já está no DOM com fundo branco)
     new QRCode(document.getElementById("qrcode"), {
       text: urlComprovante,
       width: 240,
@@ -206,6 +205,7 @@
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.L
     });
+
     return true;
   }
 
@@ -295,3 +295,29 @@
     itens: () => pedido.map((i) => ({ id: i.id, qtd: i.qtd })),
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const dadosUrl = params.get('dados');
+
+  if (dadosUrl) {
+    try {
+      const itensPedido = JSON.parse(decodeURIComponent(atob(dadosUrl)));
+      
+      const listaHtml = itensPedido
+        .map((item) => `<li><strong>${item.qtd}x</strong> ${item.nome}</li>`)
+        .join('');
+
+      document.body.innerHTML = `
+        <div style="max-width: 400px; margin: 40px auto; padding: 24px; font-family: sans-serif; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff; color: #222;">
+          <h2 style="margin-top: 0;">🧾 Comprovante SmartTotem</h2>
+          <p>Pedido confirmado:</p>
+          <ul style="line-height: 1.8; padding-left: 20px;">${listaHtml}</ul>
+        </div>
+      `;
+    } catch (erro) {
+      console.error('Erro ao ler o QR Code:', erro);
+    }
+  }
+});
