@@ -227,12 +227,45 @@
         destino.innerHTML = `
           <div class="card shadow-sm my-4 mx-auto" style="max-width: 420px;">
             <div class="card-body">
-              <h2 class="h5 card-title mb-2">Comprovante SmartTotem</h2>
-              <p class="text-muted small mb-3">Pedido confirmado:</p>
-              <ul class="list-group list-group-flush mb-0">${listaHtml}</ul>
+              <h2 class="h5 card-title mb-2">MEU PEDIDO!!!</h2>
+              <ul class="list-group list-group-flush mb-3">${listaHtml}</ul>
+              <div id="box-cronometro-pedido" class="alert alert-warning mb-0 text-center">
+                <div class="small text-uppercase fw-semibold">Tempo estimado de preparo</div>
+                <div id="cronometro-pedido" class="fs-3 fw-bold font-monospace mt-1">05:00</div>
+                <div id="status-cronometro-pedido" class="small mt-1">Preparando seu pedido...</div>
+              </div>
             </div>
           </div>
         `;
+
+        const TEMPO_TOTAL_SEGUNDOS = 5 * 60; // 300 segundos (5 minutos)
+        const alvoTimestamp = Date.now() + TEMPO_TOTAL_SEGUNDOS * 1000;
+        const elCronometro = document.getElementById('cronometro-pedido');
+        const elBox = document.getElementById('box-cronometro-pedido');
+        const elStatus = document.getElementById('status-cronometro-pedido');
+
+        const formatarTempo = (seg) => {
+          const minutos = Math.floor(seg / 60);
+          const segundos = seg % 60;
+          return `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+        };
+
+        const atualizarCronometro = () => {
+          const restanteSeg = Math.max(0, Math.ceil((alvoTimestamp - Date.now()) / 1000));
+          if (elCronometro) elCronometro.textContent = formatarTempo(restanteSeg);
+
+          if (restanteSeg <= 0) {
+            clearInterval(intervalo);
+            if (elBox) {
+              elBox.classList.remove('alert-warning');
+              elBox.classList.add('alert-success');
+            }
+            if (elStatus) elStatus.textContent = 'Pedido pronto! Retire no balcão.';
+          }
+        };
+
+        atualizarCronometro();
+        const intervalo = setInterval(atualizarCronometro, 500);
       } catch (erro) {
         console.error('Erro ao ler o QR Code:', erro);
         destino.innerHTML = `<div class="alert alert-danger my-4">Não foi possível ler os dados do comprovante.</div>`;
