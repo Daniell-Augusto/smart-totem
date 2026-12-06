@@ -201,7 +201,7 @@
 
     // 3. URL do Smart Totem. O Base64 pode ter "+", "/" e "=": encodeURIComponent
     //    evita que o "+" vire espaço ao ler a URL (isso quebrava o comprovante às vezes)
-    const urlComprovante = 'https://daniell-augusto.github.io/smart-totem/comprovante.html/?dados=' + encodeURIComponent(dadosCodificados);
+    const urlComprovante = 'https://daniell-augusto.github.io/smart-totem/comprovante.html?dados=' + encodeURIComponent(dadosCodificados);
 
     // 4. Gera o QR Code
     new QRCode(alvo, {
