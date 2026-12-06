@@ -194,10 +194,9 @@
     const dadosCodificados = btoa(encodeURIComponent(JSON.stringify(resumoCurto)));
 
     // 3. Monta a URL definitiva do seu Smart Totem
-    const urlComprovante="https://daniell-augusto.github.io/smart-totem/test.html?dados=" + dadosCodificados;
+    const urlComprovante ="https://daniell-augusto.github.io/smart-totem/test.html?dados=" + dadosCodificados;
 
     // 4. Gera o QR Code (certifique-se de que a div #qrcode já está no DOM com fundo branco)
-    pedido_finalizado = document.getElementById('detalhes_pedido_finalizado')
     new QRCode(document.getElementById("qrcode"), {
       text: urlComprovante,
       width: 240,
@@ -211,6 +210,9 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    const destino = document.getElementById('detalhes_pedido_finalizado');
+    if (!destino) return;
+
     const params = new URLSearchParams(window.location.search);
     const dadosUrl = params.get('dados');
 
@@ -219,19 +221,21 @@
         const itensPedido = JSON.parse(decodeURIComponent(atob(dadosUrl)));
 
         const listaHtml = itensPedido
-          .map((item) => `<li><strong>${esc(item.qtd)}x</strong> ${esc(item.nome)}</li>`)
+          .map((item) => `<li class="list-group-item"><strong>${esc(item.qtd)}x</strong> ${esc(item.nome)}</li>`)
           .join('');
 
-        
-        pedido_finalizado.innerHTML = `
-          <div style="max-width: 400px; margin: 40px auto; padding: 24px; font-family: sans-serif; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff; color: #222;">
-            <h2 style="margin-top: 0;">Comprovante SmartTotem</h2>
-            <p>Pedido confirmado:</p>
-            <ul style="line-height: 1.8; padding-left: 20px;">${listaHtml}</ul>
+        destino.innerHTML = `
+          <div class="card shadow-sm my-4 mx-auto" style="max-width: 420px;">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-2">Comprovante SmartTotem</h2>
+              <p class="text-muted small mb-3">Pedido confirmado:</p>
+              <ul class="list-group list-group-flush mb-0">${listaHtml}</ul>
+            </div>
           </div>
         `;
       } catch (erro) {
         console.error('Erro ao ler o QR Code:', erro);
+        destino.innerHTML = `<div class="alert alert-danger my-4">Não foi possível ler os dados do comprovante.</div>`;
       }
     }
   });
