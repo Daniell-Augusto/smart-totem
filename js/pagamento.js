@@ -5,7 +5,7 @@ const topicoLeitura = 'maquininha/pagamento/meuprojeto';
 const topicoResposta = 'maquininha/resposta/meuprojeto';
 
 const cartoesCadastrados = {
-  'A1B2C3D4': { titular: 'Daniel Augusto', saldo: 150.00 },
+  '01020304': { titular: 'Daniel Augusto', saldo: 150.00 },
 };
 
 const valorCompra = 25.00; // Valor fixo simulado da compra
