@@ -194,9 +194,10 @@
     const dadosCodificados = btoa(encodeURIComponent(JSON.stringify(resumoCurto)));
 
     // 3. Monta a URL definitiva do seu Smart Totem
-    const urlComprovante = "https://daniell-augusto.github.io/smart-totem/?dados=" + dadosCodificados;
+    const urlComprovante="https://daniell-augusto.github.io/smart-totem/test.html?dados=" + dadosCodificados;
 
     // 4. Gera o QR Code (certifique-se de que a div #qrcode já está no DOM com fundo branco)
+    pedido_finalizado = document.getElementById('detalhes_pedido_finalizado')
     new QRCode(document.getElementById("qrcode"), {
       text: urlComprovante,
       width: 240,
@@ -208,6 +209,32 @@
 
     return true;
   }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const dadosUrl = params.get('dados');
+
+    if (dadosUrl) {
+      try {
+        const itensPedido = JSON.parse(decodeURIComponent(atob(dadosUrl)));
+
+        const listaHtml = itensPedido
+          .map((item) => `<li><strong>${esc(item.qtd)}x</strong> ${esc(item.nome)}</li>`)
+          .join('');
+
+        
+        pedido_finalizado.innerHTML = `
+          <div style="max-width: 400px; margin: 40px auto; padding: 24px; font-family: sans-serif; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff; color: #222;">
+            <h2 style="margin-top: 0;">Comprovante SmartTotem</h2>
+            <p>Pedido confirmado:</p>
+            <ul style="line-height: 1.8; padding-left: 20px;">${listaHtml}</ul>
+          </div>
+        `;
+      } catch (erro) {
+        console.error('Erro ao ler o QR Code:', erro);
+      }
+    }
+  });
 
   function fecharFinalizacao() {
     clearTimeout(timerReset);
@@ -295,29 +322,3 @@
     itens: () => pedido.map((i) => ({ id: i.id, qtd: i.qtd })),
   };
 })(typeof window !== 'undefined' ? window : globalThis);
-
-
-window.addEventListener('DOMContentLoaded', () => {
-  const params = new URLSearchParams(window.location.search);
-  const dadosUrl = params.get('dados');
-
-  if (dadosUrl) {
-    try {
-      const itensPedido = JSON.parse(decodeURIComponent(atob(dadosUrl)));
-      
-      const listaHtml = itensPedido
-        .map((item) => `<li><strong>${item.qtd}x</strong> ${item.nome}</li>`)
-        .join('');
-
-      document.body.innerHTML = `
-        <div style="max-width: 400px; margin: 40px auto; padding: 24px; font-family: sans-serif; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff; color: #222;">
-          <h2 style="margin-top: 0;">🧾 Comprovante SmartTotem</h2>
-          <p>Pedido confirmado:</p>
-          <ul style="line-height: 1.8; padding-left: 20px;">${listaHtml}</ul>
-        </div>
-      `;
-    } catch (erro) {
-      console.error('Erro ao ler o QR Code:', erro);
-    }
-  }
-});
