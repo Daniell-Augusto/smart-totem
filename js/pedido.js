@@ -194,7 +194,7 @@
     const dadosCodificados = btoa(encodeURIComponent(JSON.stringify(resumoCurto)));
 
     // 3. Monta a URL definitiva do seu Smart Totem
-    const urlComprovante ="https://daniell-augusto.github.io/smart-totem/test.html?dados=" + dadosCodificados;
+    const urlComprovante ="https://daniell-augusto.github.io/smart-totem/js/test.html?dados=" + dadosCodificados;
 
     // 4. Gera o QR Code (certifique-se de que a div #qrcode já está no DOM com fundo branco)
     new QRCode(document.getElementById("qrcode"), {
