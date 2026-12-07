@@ -1,46 +1,46 @@
 const produtos = [
   // Lanches
-  { id: 'L1', categoria: 'Lanches', imagem: '', nome: 'Quarterão Melt Parmesão', preco: '23.99' },
-  { id: 'L2', categoria: 'Lanches', imagem: '', nome: 'Duplo Cheddar Bacon', preco: '26.50' },
-  { id: 'L3', categoria: 'Lanches', imagem: '', nome: 'Crispy Chicken Barbecue', preco: '21.90' },
-  { id: 'L4', categoria: 'Lanches', imagem: '', nome: 'Classic Smash Burger', preco: '19.99' },
-  { id: 'L5', categoria: 'Lanches', imagem: '', nome: 'Triplo Bacon Clássico', preco: '31.90' },
-  { id: 'L6', categoria: 'Lanches', imagem: '', nome: 'Frango Empanado com Salada', preco: '20.50' },
-  { id: 'L7', categoria: 'Lanches', imagem: '', nome: 'Veggie Burger de Grão-de-Bico', preco: '22.90' },
-  { id: 'L8', categoria: 'Lanches', imagem: '', nome: 'Picanha Burger Especial', preco: '29.99' },
+  { id: 'L1', categoria: 'Lanches', imagem: 'quarteraoMeltParmesao.png', nome: 'Quarterão Melt Parmesão', preco: '23.99' },
+  { id: 'L2', categoria: 'Lanches', imagem: 'DuploCheddarBacon.jfif', nome: 'Duplo Cheddar Bacon', preco: '26.50' },
+  { id: 'L3', categoria: 'Lanches', imagem: 'CrispyChickenBarbecue.jfif', nome: 'Crispy Chicken Barbecue', preco: '21.90' },
+  { id: 'L4', categoria: 'Lanches', imagem: 'ClassicSmashBurger.jfif', nome: 'Classic Smash Burger', preco: '19.99' },
+  { id: 'L5', categoria: 'Lanches', imagem: 'TriploBaconClassico.jfif', nome: 'Triplo Bacon Clássico', preco: '31.90' },
+  { id: 'L6', categoria: 'Lanches', imagem: 'FrangoEmpanadocomSalada.jfif', nome: 'Frango Empanado com Salada', preco: '20.50' },
+  { id: 'L7', categoria: 'Lanches', imagem: 'VeggieBurgerdeGraodeBico.jfif', nome: 'Veggie Burger de Grão-de-Bico', preco: '22.90' },
+  { id: 'L8', categoria: 'Lanches', imagem: 'PicanhaBurgerEspecial.jfif', nome: 'Picanha Burger Especial', preco: '29.99' },
 
   // Acompanhamentos
-  { id: 'A1', categoria: 'Acompanhamentos', imagem: '', nome: 'Batata Frita Pequena', preco: '8.50' },
-  { id: 'A2', categoria: 'Acompanhamentos', imagem: '', nome: 'Batata Frita Média', preco: '10.50' },
-  { id: 'A3', categoria: 'Acompanhamentos', imagem: '', nome: 'Batata Frita Grande', preco: '13.50' },
-  { id: 'A4', categoria: 'Acompanhamentos', imagem: '', nome: 'Batata Suprema com Cheddar e Bacon', preco: '17.90' },
-  { id: 'A5', categoria: 'Acompanhamentos', imagem: '', nome: 'Nuggets Crocantes (6 un.)', preco: '12.90' },
-  { id: 'A6', categoria: 'Acompanhamentos', imagem: '', nome: 'Nuggets Crocantes (10 un.)', preco: '17.50' },
-  { id: 'A7', categoria: 'Acompanhamentos', imagem: '', nome: 'Onion Rings (Anéis de Cebola)', preco: '14.90' },
-  { id: 'A8', categoria: 'Acompanhamentos', imagem: '', nome: 'Mix de Petiscos para Compartilhar', preco: '27.90' },
+  { id: 'A1', categoria: 'Acompanhamentos', imagem: 'BatataFrita.jfif', nome: 'Batata Frita Pequena', preco: '8.50' },
+  { id: 'A2', categoria: 'Acompanhamentos', imagem: 'BatataFrita.jfif', nome: 'Batata Frita Média', preco: '10.50' },
+  { id: 'A3', categoria: 'Acompanhamentos', imagem: 'BatataFrita.jfif', nome: 'Batata Frita Grande', preco: '13.50' },
+  { id: 'A4', categoria: 'Acompanhamentos', imagem: 'BatataSupremacomCheddareBacon.jfif', nome: 'Batata Suprema com Cheddar e Bacon', preco: '17.90' },
+  { id: 'A5', categoria: 'Acompanhamentos', imagem: 'NuggetsCrocantes.jfif', nome: 'Nuggets Crocantes (6 un.)', preco: '12.90' },
+  { id: 'A6', categoria: 'Acompanhamentos', imagem: 'NuggetsCrocantes.jfif', nome: 'Nuggets Crocantes (10 un.)', preco: '17.50' },
+  { id: 'A7', categoria: 'Acompanhamentos', imagem: 'OnionRings.jfif', nome: 'Onion Rings (Anéis de Cebola)', preco: '14.90' },
+  { id: 'A8', categoria: 'Acompanhamentos', imagem: 'MixdePetiscosparaCompartilhar.jfif', nome: 'Mix de Petiscos para Compartilhar', preco: '27.90' },
 
   // Bebidas
-  { id: 'B1', categoria: 'Bebidas', imagem: '', nome: 'Refrigerante Lata 350ml', preco: '6.50' },
-  { id: 'B2', categoria: 'Bebidas', imagem: '', nome: 'Refrigerante Copo 500ml', preco: '8.90' },
-  { id: 'B3', categoria: 'Bebidas', imagem: '', nome: 'Suco Natural de Laranja 400ml', preco: '9.50' },
-  { id: 'B4', categoria: 'Bebidas', imagem: '', nome: 'Suco Natural de Abacaxi com Hortelã', preco: '9.90' },
-  { id: 'B5', categoria: 'Bebidas', imagem: '', nome: 'Água Mineral sem Gás 500ml', preco: '4.50' },
-  { id: 'B6', categoria: 'Bebidas', imagem: '', nome: 'Água Mineral com Gás 500ml', preco: '5.00' },
-  { id: 'B7', categoria: 'Bebidas', imagem: '', nome: 'Chá Gelado Limão 400ml', preco: '7.90' },
+  { id: 'B1', categoria: 'Bebidas', imagem: 'cocaCola.png', nome: 'Refrigerante Lata 350ml', preco: '6.50' },
+  { id: 'B2', categoria: 'Bebidas', imagem: 'RefrigeranteCopo.jfif', nome: 'Refrigerante Copo 500ml', preco: '8.90' },
+  { id: 'B3', categoria: 'Bebidas', imagem: 'SucoNaturaldeLaranja.jfif', nome: 'Suco Natural de Laranja 400ml', preco: '9.50' },
+  { id: 'B4', categoria: 'Bebidas', imagem: 'SucoNaturaldeAbacaxicomHortela.jfif', nome: 'Suco Natural de Abacaxi com Hortelã', preco: '9.90' },
+  { id: 'B5', categoria: 'Bebidas', imagem: 'aguaMineral.png', nome: 'Água Mineral sem Gás 500ml', preco: '4.50' },
+  { id: 'B6', categoria: 'Bebidas', imagem: 'aguaMineral.png', nome: 'Água Mineral com Gás 500ml', preco: '5.00' },
+  { id: 'B7', categoria: 'Bebidas', imagem: 'ChaGeladoLimao.jfif', nome: 'Chá Gelado Limão 400ml', preco: '7.90' },
 
   // Sobremesas
-  { id: 'S1', categoria: 'Sobremesas', imagem: '', nome: 'Milkshake de Chocolate', preco: '15.90' },
-  { id: 'S2', categoria: 'Sobremesas', imagem: '', nome: 'Milkshake de Morango', preco: '15.90' },
-  { id: 'S3', categoria: 'Sobremesas', imagem: '', nome: 'Milkshake de Ovomaltine', preco: '17.50' },
-  { id: 'S4', categoria: 'Sobremesas', imagem: '', nome: 'Casquinha Mista', preco: '5.50' },
-  { id: 'S5', categoria: 'Sobremesas', imagem: '', nome: 'Sundae de Caramelo', preco: '11.90' },
-  { id: 'S6', categoria: 'Sobremesas', imagem: '', nome: 'Torta de Maçã Quente', preco: '9.90' },
+  { id: 'S1', categoria: 'Sobremesas', imagem: 'MilkshakedeChocolate.jfif', nome: 'Milkshake de Chocolate', preco: '15.90' },
+  { id: 'S2', categoria: 'Sobremesas', imagem: 'MilkshakedeMorango.jpg', nome: 'Milkshake de Morango', preco: '15.90' },
+  { id: 'S3', categoria: 'Sobremesas', imagem: 'MilkshakedeOvomaltine.jfif', nome: 'Milkshake de Ovomaltine', preco: '17.50' },
+  { id: 'S4', categoria: 'Sobremesas', imagem: 'CasquinhaMista.png', nome: 'Casquinha Mista', preco: '5.50' },
+  { id: 'S5', categoria: 'Sobremesas', imagem: 'SundaedeCaramelo.jfif', nome: 'Sundae de Caramelo', preco: '11.90' },
+  { id: 'S6', categoria: 'Sobremesas', imagem: 'TortadeMacaQuente.jfif', nome: 'Torta de Maçã Quente', preco: '9.90' },
 
   // Combos
-  { id: 'C1', categoria: 'Combos', imagem: '', nome: 'Combo Quarterão Melt', preco: '34.90' },
-  { id: 'C2', categoria: 'Combos', imagem: '', nome: 'Combo Duplo Cheddar Bacon', preco: '37.90' },
-  { id: 'C3', categoria: 'Combos', imagem: '', nome: 'Combo Crispy Chicken', preco: '32.90' },
-  { id: 'C4', categoria: 'Combos', imagem: '', nome: 'Combo Família 4 Pessoas', preco: '89.90' }
+  { id: 'C1', categoria: 'Combos', imagem: 'ComboQuarteraoMelt.jfif', nome: 'Combo Quarterão Melt', preco: '34.90' },
+  { id: 'C2', categoria: 'Combos', imagem: 'ComboDuploCheddarBacon.jfif', nome: 'Combo Duplo Cheddar Bacon', preco: '37.90' },
+  { id: 'C3', categoria: 'Combos', imagem: 'ComboCrispyChicken.jfif', nome: 'Combo Crispy Chicken', preco: '32.90' },
+  { id: 'C4', categoria: 'Combos', imagem: 'ComboFamilia.jfif', nome: 'Combo Família 4 Pessoas', preco: '89.90' }
 ];
 
 const containerCatalogo = document.getElementById('lista-produtos');

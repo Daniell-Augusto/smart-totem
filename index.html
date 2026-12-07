@@ -21,7 +21,7 @@
         <div class="row g-4 align-items-stretch">
             
             <!-- Coluna Esquerda: Interface do Totem -->
-            <div class="col-lg-8 d-flex">
+            <div class="col-lg-12 d-flex">
                 <section id="tela-inicio" class="w-100 d-flex flex-column justify-content-between p-4 p-md-5 rounded-4 text-center">
                     
                     <!-- Cabeçalho / Boas-vindas -->
@@ -56,41 +56,15 @@
                         </div>
 
                         <div class="col-md-4 d-flex">
-                            <button type="button" class="btn btn-totem btn-lg p-4 w-100 rounded-4 d-flex flex-column justify-content-center align-items-center" onclick="novaPagina('home.html')">
+                            <button type="button" class="btn btn-totem btn-lg p-4 w-100 rounded-4 d-flex flex-column justify-content-center align-items-center" onclick="window.location.href='./home.html'">
                                 <span class="fs-2 mb-1">👍</span>
                                 <span class="fw-bold fs-5">Comece agora</span>
                                 <small class="fw-semibold opacity-75">ou clique aqui</small>
                             </button>
                         </div>
                     </div>
-
                 </section>
             </div>
-
-            <!-- Coluna Direita: Visão da Câmera (Sensor de Gestos) -->
-            <div class="col-lg-4 d-flex">
-                <div class="w-100 d-flex flex-column justify-content-between bg-dark bg-opacity-50 border border-secondary border-opacity-25 p-4 rounded-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h6 class="text-white fw-bold mb-0">
-                            <i class="bi bi-camera-video text-danger me-2"></i>Sensor de Gestos
-                        </h6>
-                        <span class="badge bg-secondary bg-opacity-25 text-light">IA Ativa</span>
-                    </div>
-
-                    <div class="camera-wrapper rounded-4 my-auto">
-                        <span class="live-badge badge rounded-pill px-3 py-2 text-light d-flex align-items-center gap-2">
-                            <span class="pulse-dot"></span> Câmera
-                        </span>
-                        <!-- <canvas id="canvas"></canvas>
-                        <video id="webcam" autoplay playsinline muted></video> -->
-                    </div>
-
-                    <p class="text-secondary small text-center mt-3 mb-0">
-                        Posicione sua mão em frente à câmera para reconhecimento automático.
-                    </p>
-                </div>
-            </div>
-
         </div>
     </div>
 
